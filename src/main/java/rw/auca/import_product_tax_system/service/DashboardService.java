@@ -35,15 +35,15 @@ public class DashboardService {
     @Autowired 
     private  TaxAssessmentRepository taxAssessmentRepository;
 
-    public Map <String , Long > getSummary()
+    public Map <String, Long> getSummary()
 
     {
         Map<String , Long> summary =  new  LinkedHashMap<>();
-        summary.put("importers",importDeclarationRepository.count());
+        summary.put("importers",importerRepository.count());
 
         summary.put("customerOfficers",customsOfficerRepository.count());
 
-        summary.put("ImporterDeclaration",importerRepository.count());
+        summary.put("ImporterDeclaration",importDeclarationRepository.count());
 
         summary.put("FreeInspectionBays",(long) inspectionBayRepository.findFreeInspectionBays().size());
         summary.put("declarationsToDay",importDeclarationRepository.countByDeclarationDate(LocalDate.now()));

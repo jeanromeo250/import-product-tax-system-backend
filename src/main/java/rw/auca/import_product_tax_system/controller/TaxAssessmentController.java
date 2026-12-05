@@ -35,7 +35,7 @@ public class TaxAssessmentController {
             return new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }
 
-        if(message.equals("Tax assessments are only for CLEARED import declaration"))
+        if(message.equals("Tax assessments are only for CLEARED import declarations"))
         {
             return new ResponseEntity<>(message , HttpStatus.BAD_REQUEST);
         }
@@ -55,7 +55,7 @@ public class TaxAssessmentController {
     {
         String  message =  taxAssessmentService.delete(id);
 
-        if(message.equals("The tax assessment with that id does not exit"))
+        if(message.equals("The tax assessment with that id does not exist"))
         {
             return new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }

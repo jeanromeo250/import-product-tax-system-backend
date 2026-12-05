@@ -30,7 +30,7 @@ public class CustomsOfficerService {
     public String save (CustomsOfficer customsOfficer)
     {
         customsOfficerRepository.save(customsOfficer);
-        return  "Customs Officer saved successfully.";
+        return  "Customs officer saved successfully";
     }
 
     public List<CustomsOfficer> getAll()
@@ -132,7 +132,7 @@ public class CustomsOfficerService {
 
         if(!alreadyHisBay && customsOfficerRepository.existsByInspectionBay(inspectionBay))
         {
-            return "The inspection bay is taken by another customs officer";
+            return "That inspection bay is taken by another customs officer";
         }
 
         customsOfficer.setInspectionBay(inspectionBay);

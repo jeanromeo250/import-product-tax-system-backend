@@ -31,7 +31,7 @@ public class ImportDeclarationService {
     {
       if(importDeclaration.getDeclarationDate().isBefore(LocalDate.now()))
       {
-        return "Import declaration date can not be in the past";
+        return "Import declaration date cannot be in the past";
       }
 
       if(importDeclarationRepository.existsByCustomsOfficerAndDeclarationDateAndStatusNot(
@@ -135,7 +135,7 @@ public class ImportDeclarationService {
 
        
         if (!allowed) {
-            return  "Con not change status from " + current + "to " +newStatus;
+            return  "Cannot change status from " + current + " to " +newStatus;
             
         }
 

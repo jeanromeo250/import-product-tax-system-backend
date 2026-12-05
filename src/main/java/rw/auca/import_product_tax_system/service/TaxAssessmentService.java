@@ -36,7 +36,7 @@ public class TaxAssessmentService {
 
         if(importDeclaration.getStatus() != DeclarationStatus.CLEARED)
         {
-            return "Tax assessment are only for CLEARED import declarations";
+            return "Tax assessments are only for CLEARED import declarations";
         }
 
         taxAssessment.setAssessedDate(LocalDate.now());

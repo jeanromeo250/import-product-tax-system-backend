@@ -20,7 +20,7 @@ public class ProductCategoryService {
     public String save(ProductCategory productCategory)
     {
         productCategoryRepository.save(productCategory);
-        return "Product category saved Successfully";
+        return "Product category saved successfully";
 
     }
 

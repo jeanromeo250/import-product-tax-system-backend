@@ -43,12 +43,12 @@ public class ImportDeclarationController {
     
         String message = importDeclarationService.save(importDeclaration);
 
-        if(message.equals("Import declaratiom date can not be in past"))
+        if(message.equals("Import declaration date cannot be in the past"))
         {
             return new ResponseEntity<>(message , HttpStatus.BAD_REQUEST);
         }
 
-        if(message.equals("Customs officer already has a declaration on that date "))
+        if(message.equals("Customs officer already has a declaration on that date"))
         {
             return new ResponseEntity<>(message , HttpStatus.CONFLICT);
         }
@@ -62,7 +62,7 @@ public class ImportDeclarationController {
         return new ResponseEntity<>(importDeclarationService.getAll() , HttpStatus.OK);
     }
 
-    @GetMapping ("{id}")
+    @GetMapping ("/{id}")
     public ResponseEntity <Object> getById (@PathVariable  UUID id)
     {
 
@@ -95,15 +95,16 @@ public class ImportDeclarationController {
     {
         String message = importDeclarationService.delete(id);
 
-        if(message.equals("The imports declaration with that id does not exist"))
+        if(message.equals("The import declaration with that id does not exist"))
         {
             return new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }
 
-        if(message.equals("That import declaration has tax assessments , delete them first"))
+        if(message.equals("That import declaration has tax assessments, delete them first"))
         {
             return  new ResponseEntity<>(message ,HttpStatus.CONFLICT);
         }
+
         return new ResponseEntity<>(message , HttpStatus.OK);
     }
 
@@ -136,7 +137,7 @@ public class ImportDeclarationController {
             return new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }
 
-        if(message.startsWith("Can not change status "))
+        if(message.startsWith("Cannot change status"))
         {
             return new ResponseEntity<>(message ,HttpStatus.BAD_REQUEST);
 
@@ -160,8 +161,6 @@ public class ImportDeclarationController {
         return new ResponseEntity<>(importDeclarationService.cancelDay(customsOfficerId, day), HttpStatus.OK);
     }
     
-
-
 
 
     @GetMapping("/page")

@@ -18,7 +18,8 @@ public class InspectionBayService {
     public String save(InspectionBay inspectionBay )
     {
         inspectionBayRepository.save(inspectionBay);
-        return "Inspection bay saved successfully.";
+        return "Inspection bay saved successfully";
+        
     }
 
 

@@ -81,6 +81,11 @@ public class InspectionBayController {
             return  new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }
 
+        if(message.equals("The inspection bay has a customs officer, it can not be deleted"))
+        {
+            return new ResponseEntity<>(message , HttpStatus.CONFLICT);
+        }
+
         return new ResponseEntity<>(message , HttpStatus.OK);
     }
 

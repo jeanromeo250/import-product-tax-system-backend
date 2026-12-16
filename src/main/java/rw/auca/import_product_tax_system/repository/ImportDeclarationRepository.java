@@ -37,4 +37,8 @@ public interface ImportDeclarationRepository extends JpaRepository <ImportDeclar
     
     long countByDeclarationDate(LocalDate declarationDate);
     long countByStatus(DeclarationStatus status);
+
+    boolean existsByImporterId(UUID importerId);
+    
+    boolean existsByCustomsOfficerId(UUID customsOfficerId);
 }

@@ -19,6 +19,9 @@ public interface CustomsOfficerRepository  extends  JpaRepository <CustomsOffice
 
     boolean existsByInspectionBay(InspectionBay inspectionBay);
 
+    boolean existsByProductCategoriesId (UUID productCategoryId);
+
+    boolean existsByInspectionBayId(UUID inspectionBayId);
     
 
 }

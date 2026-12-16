@@ -37,6 +37,10 @@ public class ImporterController {
     public ResponseEntity<String> save(@RequestBody Importer importer)
     {
         String message = importerService.save(importer);
+        if(message.equals("An importer with that TIN number already exists"))
+        {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
         return new ResponseEntity<>(message , HttpStatus.CREATED);
 
     }
@@ -67,7 +71,7 @@ public class ImporterController {
     {
         String  message = importerService.update(id, importer);
 
-       if(message.equals("The importer with that id does not exis"))
+       if(message.equals("The importer with that id does not exist"))
        {
         return new ResponseEntity<>(message ,HttpStatus.NOT_FOUND);
        }
@@ -85,6 +89,12 @@ public class ImporterController {
         {
             return new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }
+
+        if(message.equals("That importer has import declarations, delete them first")){
+            return new ResponseEntity<>(message , HttpStatus.CONFLICT);
+        }
+
+    
 
         return new ResponseEntity<>(message , HttpStatus.OK);
     }

@@ -8,12 +8,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import rw.auca.import_product_tax_system.domain.InspectionBay;
+import rw.auca.import_product_tax_system.repository.CustomsOfficerRepository;
 import rw.auca.import_product_tax_system.repository.InspectionBayRepository;
 
 @Service 
 public class InspectionBayService {
     @Autowired 
     private InspectionBayRepository inspectionBayRepository;
+
+    @Autowired 
+
+    private  CustomsOfficerRepository customsOfficerRepository;
 
     public String save(InspectionBay inspectionBay )
     {
@@ -53,6 +58,11 @@ public class InspectionBayService {
     {
         if(!inspectionBayRepository.existsById(id))
         {
+            return "The inspection bay with that id deos not exist";
+        }
+
+        if(customsOfficerRepository.existsByInspectionBayId(id)){
+            return "That inspection bay has a customs officer, it can not be deleted";
         }
 
         inspectionBayRepository.deleteById(id);

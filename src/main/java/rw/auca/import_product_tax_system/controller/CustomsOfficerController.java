@@ -74,7 +74,12 @@ public class CustomsOfficerController {
         {
             return new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }
-        return new ResponseEntity<>(message , HttpStatus.OK);
+
+        if(message.equals("That customs officer has import declarations, delete them first"))
+        {
+            return  new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
+          return new ResponseEntity<>(message , HttpStatus.OK);
     }
 
 

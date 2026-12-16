@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import rw.auca.import_product_tax_system.domain.ProductCategory;
+import rw.auca.import_product_tax_system.repository.CustomsOfficerRepository;
 import rw.auca.import_product_tax_system.repository.ProductCategoryRepository;
 
 @Service 
@@ -15,6 +16,10 @@ public class ProductCategoryService {
     
     @Autowired 
     private  ProductCategoryRepository productCategoryRepository ;
+
+    @Autowired 
+    private CustomsOfficerRepository customsOfficerRepository;
+
 
 
     public String save(ProductCategory productCategory)
@@ -55,6 +60,11 @@ public class ProductCategoryService {
         return "The product category with that id does not exist";
        }
 
+       if(customsOfficerRepository.existsByProductCategoriesId(id))
+       {
+        return "That product category is given to a customs officer, it cannot be deleted";
+       }
+       
        productCategoryRepository.deleteById(id);
        return  "Product category delete successfully";
     }

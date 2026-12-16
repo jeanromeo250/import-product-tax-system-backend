@@ -17,4 +17,7 @@ public interface ImporterRepository extends JpaRepository <Importer , UUID>
     @Query("SELECT DISTINCT d.importer FROM ImportDeclaration d WHERE d.customsOfficer.id = :customsOfficerId")
     List<Importer> findImportersByCustomsOfficer(@Param("customsOfficerId") UUID customsOfficerId);
 
+    boolean existsByTinNumber(String tinNumber);
+
+
 }

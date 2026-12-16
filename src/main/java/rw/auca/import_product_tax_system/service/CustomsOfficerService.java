@@ -11,6 +11,7 @@ import rw.auca.import_product_tax_system.domain.CustomsOfficer;
 import rw.auca.import_product_tax_system.domain.InspectionBay;
 import rw.auca.import_product_tax_system.domain.ProductCategory;
 import rw.auca.import_product_tax_system.repository.CustomsOfficerRepository;
+import rw.auca.import_product_tax_system.repository.ImportDeclarationRepository;
 import rw.auca.import_product_tax_system.repository.InspectionBayRepository;
 import rw.auca.import_product_tax_system.repository.ProductCategoryRepository;
 
@@ -26,6 +27,9 @@ public class CustomsOfficerService {
 
     @Autowired 
     private InspectionBayRepository inspectionBayRepository;
+
+    @Autowired
+    private  ImportDeclarationRepository importDeclarationRepository;
 
     public String save (CustomsOfficer customsOfficer)
     {
@@ -70,6 +74,11 @@ public class CustomsOfficerService {
         {
             return  "The customs officer with that id does not exist";
         }
+
+        if(importDeclarationRepository.existsByCustomsOfficerId(id))
+        {
+            return  "That customs officer has import declarations, delete them first";
+        }
         customsOfficerRepository.deleteById(id);
         return "Customs officer delete successfully";
     }
@@ -97,10 +106,13 @@ public class CustomsOfficerService {
 
         CustomsOfficer customsOfficer = officerFound.get();
         ProductCategory productCategory = categoryFound.get();
+        boolean alreadyHas = customsOfficer.getProductCategories().stream().anyMatch(c -> c.getId().equals(productCategoryId));
 
-        if (customsOfficer.getProductCategories().contains(productCategory)) {
-             return "The customs officer already has that product category";
+        if (alreadyHas)
+        {
+            return "The customs officer already has that product category";
         }
+
 
         customsOfficer.getProductCategories().add(productCategory);
         customsOfficerRepository.save(customsOfficer);

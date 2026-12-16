@@ -76,6 +76,9 @@ public class ProductCategoryController {
         if(message.equals("The product category with that id does not exist")){
             return new ResponseEntity<>(message , HttpStatus.NOT_FOUND);
         }
+        if(message.equals("That product category is given to a customs officer, it can not be deleted")){
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
+        }
 
         return new ResponseEntity<>(message , HttpStatus.OK);
     }
